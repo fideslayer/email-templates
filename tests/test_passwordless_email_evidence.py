@@ -5,8 +5,10 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import re
 import tempfile
 import unittest
+from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -44,6 +46,42 @@ class PasswordlessEmailEvidenceTests(unittest.TestCase):
                 EVIDENCE.verify(missing, EVIDENCE.DEFAULT_METADATA)
 
 
+class PasswordlessEmailCodeTests(unittest.TestCase):
+    """The one-time code is the only digit run in the code email's visible text."""
+
+    CODE = "123456"
+
+    def test_the_only_digits_in_the_code_email_are_the_code(self) -> None:
+        source = (ROOT / "passwordless-email.html").read_text(encoding="utf-8")
+        # Same branch selection as scripts/render-passwordless-email-template.py.
+        source = re.sub(r'{% if send == "link" %}.*?{% else %}(.*?){% endif %}', r"\1", source, flags=re.S)
+        rendered = source.replace("{{ application.name }}", "FidesLayer").replace("{{ code }}", self.CODE)
+        collector = TextCollector()
+        collector.feed(rendered)
+        digit_runs = re.findall(r"\d+", "".join(collector.text))
+        self.assertTrue(digit_runs)
+        self.assertEqual(set(digit_runs), {self.CODE})
+
+
+class TextCollector(HTMLParser):
+    """Collects text outside <style>, <script> and <title> elements."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.text: list[str] = []
+        self._skipped = 0
+
+    def handle_starttag(self, tag: str, attributes: list[tuple[str, str | None]]) -> None:
+        if tag in {"style", "script", "title"}:
+            self._skipped += 1
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag in {"style", "script", "title"} and self._skipped:
+            self._skipped -= 1
+
+    def handle_data(self, data: str) -> None:
+        if not self._skipped:
+            self.text.append(data)
 PRESENTATION = '<table role="presentation"><tr>{cell}</tr></table>'
 HEADING = '<h1 style="font-size:16px;font-weight:700">Other</h1>'
 
