@@ -15,6 +15,9 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0
+          submodules: true
+      - name: Built email matches its source
+        run: python3 scripts/build-passwordless-email.py --check
       - name: Accessibility (WCAG A/AA markup)
         run: python3 scripts/check-email-accessibility.py
       - name: Evidence tests
