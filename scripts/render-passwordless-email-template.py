@@ -14,8 +14,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATE = ROOT / "passwordless-email.html"
-DEFAULT_SCREENSHOT = ROOT / "evidence/passwordless-email.png"
-DEFAULT_METADATA = ROOT / "evidence/passwordless-email.json"
+EVIDENCE_DIR = ROOT / "evidence"
+DEFAULT_METADATA = EVIDENCE_DIR / "passwordless-email.json"
+DEFAULT_MATRIX = EVIDENCE_DIR / "README.md"
+MODES = ("otp", "link")
+SCHEMES = ("light", "dark")
+# Window sizes in pixels: a wide inbox pane and a typical phone.
+DEVICES = {"desktop": (720, 620), "phone": (390, 760)}
 CHROMIUM_CANDIDATES = (
     "CHROMIUM_BIN",
     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
@@ -42,72 +47,101 @@ def chromium() -> str:
     raise RuntimeError("Chromium is required; set CHROMIUM_BIN or install Chromium/Google Chrome.")
 
 
-def render(screenshot: Path, metadata: Path) -> None:
-    source = TEMPLATE.read_text(encoding="utf-8")
-    # Render the code branch of each `send` conditional; the link branch shares the layout.
+def screenshot_path(directory: Path, mode: str, scheme: str, device: str) -> Path:
+    return directory / f"passwordless-email-{mode}-{scheme}-{device}.png"
+
+
+def cells() -> list[tuple[str, str, str]]:
+    return [(m, s, d) for m in MODES for s in SCHEMES for d in DEVICES]
+
+
+def source_for(mode: str, scheme: str) -> str:
+    # Each `send` conditional has a link branch and a code branch; keep the one rendered.
+    keep = r"\1" if mode == "link" else r"\2"
     source = re.sub(
-        r'{% if send == "link" %}.*?{% else %}(.*?){% endif %}', r"\1", source, flags=re.S
+        r'{% if send == "link" %}(.*?){% else %}(.*?){% endif %}',
+        keep,
+        TEMPLATE.read_text(encoding="utf-8"),
+        flags=re.S,
     )
-    rendered = (
+    if scheme == "dark":
+        # Headless Chromium has no color-scheme switch, so apply the dark rules unconditionally.
+        source = source.replace("@media (prefers-color-scheme: dark)", "@media all")
+    return (
         source.replace("{{ application.name }}", "FidesLayer")
         .replace("{{ code }}", "123456")
+        .replace("{{ link }}", "https://app.fideslayer.com/login/callback")
+        .replace("{{ user.email }}", "person@example.com")
     )
-    screenshot.parent.mkdir(parents=True, exist_ok=True)
+
+
+def render(directory: Path, metadata: Path, matrix: Path) -> None:
+    directory.mkdir(parents=True, exist_ok=True)
     metadata.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="fideslayer-email-") as temporary:
-        rendered_path = Path(temporary) / "passwordless-email.preview.html"
-        rendered_path.write_text(rendered, encoding="utf-8")
-        subprocess.run(
-            [
-                chromium(),
-                "--headless",
-                "--disable-gpu",
-                "--hide-scrollbars",
-                "--screenshot=" + str(screenshot),
-                "--window-size=720,650",
-                rendered_path.as_uri(),
-            ],
-            check=True,
-        )
-    metadata.write_text(
-        json.dumps(
-            {
-                "template": str(TEMPLATE.relative_to(ROOT)),
-                "template_sha256": sha256(TEMPLATE),
-                "screenshot": str(screenshot.relative_to(ROOT)),
-                "screenshot_sha256": sha256(screenshot),
-            },
-            indent=2,
-        )
-        + "\n",
-        encoding="utf-8",
-    )
+        for mode, scheme, device in cells():
+            page = Path(temporary) / f"{mode}-{scheme}.html"
+            page.write_text(source_for(mode, scheme), encoding="utf-8")
+            width, height = DEVICES[device]
+            subprocess.run(
+                [
+                    chromium(),
+                    "--headless",
+                    "--disable-gpu",
+                    "--hide-scrollbars",
+                    "--screenshot=" + str(screenshot_path(directory, mode, scheme, device)),
+                    f"--window-size={width},{height}",
+                    page.as_uri(),
+                ],
+                check=True,
+            )
+    metadata.write_text(json.dumps(manifest(directory), indent=2) + "\n", encoding="utf-8")
+    matrix.write_text(matrix_markdown(directory), encoding="utf-8")
 
 
-def verify(screenshot: Path, metadata: Path) -> None:
-    if not screenshot.is_file() or not metadata.is_file():
-        raise RuntimeError("Missing screenshot evidence; run scripts/render-passwordless-email-template.py.")
-    recorded = json.loads(metadata.read_text(encoding="utf-8"))
-    expected = {
+def manifest(directory: Path) -> dict:
+    return {
         "template": str(TEMPLATE.relative_to(ROOT)),
         "template_sha256": sha256(TEMPLATE),
-        "screenshot": str(screenshot.relative_to(ROOT)),
-        "screenshot_sha256": sha256(screenshot),
+        "screenshots": {
+            screenshot_path(directory, *cell).name: sha256(screenshot_path(directory, *cell))
+            for cell in cells()
+            if screenshot_path(directory, *cell).is_file()
+        },
     }
-    if recorded != expected:
-        raise RuntimeError("Stale screenshot evidence; run scripts/render-passwordless-email-template.py and commit both evidence files.")
+
+
+def matrix_markdown(directory: Path) -> str:
+    lines = ["# Passwordless email evidence", "", "Generated by `scripts/render-passwordless-email-template.py`.", ""]
+    for mode, title in (("otp", "One-time code"), ("link", "Magic link")):
+        lines += [f"## {title}", "", "| | Light | Dark |", "| --- | --- | --- |"]
+        for device in DEVICES:
+            row = [f"![{title} {scheme} {device}]({screenshot_path(directory, mode, scheme, device).name})" for scheme in SCHEMES]
+            lines.append(f"| {device.capitalize()} | " + " | ".join(row) + " |")
+        lines.append("")
+    return "\n".join(lines)
+
+
+def verify(directory: Path, metadata: Path) -> None:
+    expected = {screenshot_path(directory, *cell).name for cell in cells()}
+    missing = [n for n in sorted(expected) if not (directory / n).is_file()]
+    if missing or not metadata.is_file():
+        raise RuntimeError("Missing screenshot evidence; run scripts/render-passwordless-email-template.py.")
+    recorded = json.loads(metadata.read_text(encoding="utf-8"))
+    if recorded != manifest(directory) or set(recorded["screenshots"]) != expected:
+        raise RuntimeError("Stale screenshot evidence; run scripts/render-passwordless-email-template.py and commit the evidence files.")
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--verify", action="store_true")
-    parser.add_argument("--output", type=Path, default=DEFAULT_SCREENSHOT)
+    parser.add_argument("--output-dir", type=Path, default=EVIDENCE_DIR)
     parser.add_argument("--metadata", type=Path, default=DEFAULT_METADATA)
     args = parser.parse_args()
     if args.verify:
-        verify(args.output, args.metadata)
+        verify(args.output_dir, args.metadata)
     else:
-        render(args.output, args.metadata)
+        render(args.output_dir, args.metadata, args.output_dir / "README.md")
 
 
 if __name__ == "__main__":

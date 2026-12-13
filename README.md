@@ -6,7 +6,8 @@ The emails FidesLayer sends to people, as versioned HTML.
 | --- | --- | --- |
 | [`passwordless-email.html`](passwordless-email.html) | A person signs in with an email code or magic link | Auth0 Passwordless Email connection |
 
-![Passwordless sign-in email](evidence/passwordless-email.png)
+Screenshots: one-time code and magic link, light and dark, desktop and phone, in
+[`evidence/`](evidence/README.md).
 
 ## Template rules
 
@@ -23,7 +24,7 @@ The emails FidesLayer sends to people, as versioned HTML.
    python3 scripts/render-passwordless-email-template.py
    ```
 
-3. Commit the template and both files in `evidence/`. CI rejects a template change
+3. Commit the template and the files in `evidence/`. CI rejects a template change
    without fresh evidence.
 
 ## Consumers
