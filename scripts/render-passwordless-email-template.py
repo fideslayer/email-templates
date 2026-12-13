@@ -67,6 +67,9 @@ def source_for(mode: str, scheme: str) -> str:
     if scheme == "dark":
         # Headless Chromium has no color-scheme switch, so apply the dark rules unconditionally.
         source = source.replace("@media (prefers-color-scheme: dark)", "@media all")
+    else:
+        # A dark OS would otherwise render the light screenshot dark.
+        source = source.replace("@media (prefers-color-scheme: dark)", "@media not all")
     return (
         source.replace("{{ application.name }}", "FidesLayer")
         .replace("{{ code }}", "123456")
