@@ -18,7 +18,7 @@ Screenshots: one-time code and magic link, light and dark, desktop and phone, in
 ## Change a template
 
 1. Edit `src/passwordless-email.html`. Point images at `assets/...` (the [assets](https://github.com/fideslayer/assets) submodule), never at a URL.
-2. Build the shipped file, which inlines the images as data URIs: `git submodule update --init && python3 scripts/build-passwordless-email.py`.
+2. Build the shipped file, which draws each image as a table of coloured cells (no image, no network): `git submodule update --init && python3 scripts/build-passwordless-email.py`.
 3. Refresh the screenshot evidence (needs Chromium or Google Chrome):
 
    ```sh
