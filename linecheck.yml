@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/tupe12334/linecheck/main/schema/linecheck.schema.json
+
+# Per-file line limits. Starts from the linecheck --default preset.
+rules:
+  - pattern: "**/*.py"
+    warn: 200
+    error: 400
+    error_message: "Split this script by responsibility"
+  - pattern: "**/*.sh"
+    warn: 200
+    error: 400
+    error_message: "Split this script by responsibility"
+  - pattern: "**/*.html"
+    warn: 200
+    error: 400
+    error_message: "Split this template into partials"
+
+exclude:
+  - "assets/**" # submodule with its own linecheck.yml
+  - "evidence/**" # generated screenshots and evidence
+  - "passwordless-email.html" # built from src/passwordless-email.html
