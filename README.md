@@ -11,20 +11,21 @@ Screenshots: one-time code and magic link, light and dark, desktop and phone, in
 
 ## Template rules
 
-- `passwordless-email.html` is Auth0 Liquid. Keep `{{ code }}` (the one-time code) and
+- `passwordless-email.html` is built from `src/passwordless-email.html`; never edit it by hand. It is Auth0 Liquid. Keep `{{ code }}` (the one-time code) and
   `{{ link }}` in the `send == "link"` branch (the magic link).
 - Every template passes WCAG 2.1 A/AA markup checks: `python3 scripts/check-email-accessibility.py`.
 
 ## Change a template
 
-1. Edit the HTML.
-2. Refresh the screenshot evidence (needs Chromium or Google Chrome):
+1. Edit `src/passwordless-email.html`. Point images at `assets/...` (the [assets](https://github.com/fideslayer/assets) submodule), never at a URL.
+2. Build the shipped file, which draws each image as a table of coloured cells (no image, no network): `pip install pillow && git submodule update --init && python3 scripts/build-passwordless-email.py`.
+3. Refresh the screenshot evidence (needs Chromium or Google Chrome):
 
    ```sh
    python3 scripts/render-passwordless-email-template.py
    ```
 
-3. Commit the template and the files in `evidence/`. CI rejects a template change
+4. Commit the source, the built template and the files in `evidence/`. CI rejects a template change
    without fresh evidence.
 
 ## Consumers
