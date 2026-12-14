@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Build passwordless-email.html from src/passwordless-email.html.
+"""Fill the logo marks in passwordless-email.html, the single source of the email.
 
-Every `<img src="assets/...png">` becomes a table of 1 px coloured cells read
-from that PNG in the assets submodule. The email holds no image and loads
-nothing, so it shows in every client, Gmail and Outlook included. `--check`
-fails when the built file is stale.
+Each `<!--logo assets/...png CLASS--><!--/logo-->` pair gets a table of 1 px
+coloured cells drawn from that PNG in the assets submodule. The email holds no
+image and loads nothing, so it shows in every client, Gmail and Outlook
+included. Edit everything else in the file by hand. `--check` fails when the
+cells are stale.
 """
 import re
 import sys
@@ -13,8 +14,7 @@ from pathlib import Path
 from PIL import Image  # pip install pillow
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCE = ROOT / "src" / "passwordless-email.html"
-BUILT = ROOT / "passwordless-email.html"
+EMAIL = ROOT / "passwordless-email.html"
 PAPER = {"light": (255, 255, 255), "dark": (17, 17, 17)}  # the email's paper colours
 SCALE = 2  # source pixels per cell; 48 px icons become 24 px marks
 LEVELS = 4  # coverage steps; fewer steps keep the email small (Gmail clips at 102 KB)
@@ -54,25 +54,23 @@ def grid(path: Path, scheme: str) -> str:
 
 
 def build() -> str:
-    def inline(match: re.Match) -> str:
-        classes, src = match.group(1), match.group(2)
+    def fill(match: re.Match) -> str:
+        src, classes = match.group(1), match.group(2)
         path = ROOT / src
         if not path.is_file():
             sys.exit(f"missing {path}; run `git submodule update --init`")
-        scheme = "dark" if "reversed" in src else "light"
-        table = grid(path, scheme)
+        table = grid(path, "dark" if "reversed" in src else "light")
         # The dark mark starts hidden; the dark-mode rules show it.
+        table = table.replace("<table ", f'<table class="{classes}" ', 1)
         if "fl-dark-img" in classes:
-            table = table.replace('<table ', '<table class="fl-dark-img" ', 1).replace('style="', 'style="display:none;', 1)
-        else:
-            table = table.replace('<table ', '<table class="fl-light-img" ', 1)
-        return table
+            table = table.replace('style="', 'style="display:none;', 1)
+        return f"<!--logo {src} {classes}-->{table}<!--/logo-->"
 
-    return re.sub(r'<img class="([^"]+)" src="(assets/[^"]+\.png)"[^>]*>', inline, SOURCE.read_text(encoding="utf-8"))
+    return re.sub(r"<!--logo (assets/\S+\.png) ([^>]*?)-->.*?<!--/logo-->", fill, EMAIL.read_text(encoding="utf-8"), flags=re.S)
 
 
 if __name__ == "__main__":
     built = build()
     if "--check" in sys.argv:
-        sys.exit(0 if BUILT.read_text(encoding="utf-8") == built else "passwordless-email.html is stale; run scripts/build-passwordless-email.py")
-    BUILT.write_text(built, encoding="utf-8")
+        sys.exit(0 if EMAIL.read_text(encoding="utf-8") == built else "passwordless-email.html logo cells are stale; run scripts/build-passwordless-email.py")
+    EMAIL.write_text(built, encoding="utf-8")

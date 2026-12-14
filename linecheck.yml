@@ -18,4 +18,3 @@ rules:
 exclude:
   - "assets/**" # submodule with its own linecheck.yml
   - "evidence/**" # generated screenshots and evidence
-  - "passwordless-email.html" # built from src/passwordless-email.html

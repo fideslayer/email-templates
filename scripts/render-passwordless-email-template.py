@@ -86,6 +86,14 @@ def render(directory: Path, metadata: Path, matrix: Path) -> None:
             page = Path(temporary) / f"{mode}-{scheme}.html"
             page.write_text(source_for(mode, scheme), encoding="utf-8")
             width, height = DEVICES[device]
+            # Headless Chrome cannot make a window narrower than about 500 px on macOS, so
+            # the email sits in an iframe of the exact device width; its media queries then
+            # see the real phone width on every OS.
+            frame = Path(temporary) / f"{mode}-{scheme}-{device}-frame.html"
+            frame.write_text(
+                f'<!doctype html><body style="margin:0"><iframe src="{page.name}" width="{width}" height="{height}" style="border:0;display:block"></iframe>',
+                encoding="utf-8",
+            )
             subprocess.run(
                 [
                     chromium(),
@@ -94,7 +102,7 @@ def render(directory: Path, metadata: Path, matrix: Path) -> None:
                     "--hide-scrollbars",
                     "--screenshot=" + str(screenshot_path(directory, mode, scheme, device)),
                     f"--window-size={width},{height}",
-                    page.as_uri(),
+                    frame.as_uri(),
                 ],
                 check=True,
             )
