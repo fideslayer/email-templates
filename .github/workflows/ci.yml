@@ -16,6 +16,8 @@ jobs:
         with:
           fetch-depth: 0
           submodules: true
+      - name: Install Pillow
+        run: pip install pillow==11.0.0
       - name: Built email matches its source
         run: python3 scripts/build-passwordless-email.py --check
       - name: Accessibility (WCAG A/AA markup)

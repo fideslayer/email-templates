@@ -7,10 +7,10 @@ nothing, so it shows in every client, Gmail and Outlook included. `--check`
 fails when the built file is stale.
 """
 import re
-import struct
 import sys
-import zlib
 from pathlib import Path
+
+from PIL import Image  # pip install pillow
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "src" / "passwordless-email.html"
@@ -20,40 +20,11 @@ SCALE = 2  # source pixels per cell; 48 px icons become 24 px marks
 LEVELS = 4  # coverage steps; fewer steps keep the email small (Gmail clips at 102 KB)
 
 
-def decode_png(data: bytes):
-    """Return (width, height, rows of RGBA tuples) for an 8-bit, non-interlaced RGBA PNG."""
-    assert data[:8] == b"\x89PNG\r\n\x1a\n", "not a PNG"
-    pos, idat, width = 8, b"", 0
-    while pos < len(data):
-        size, kind = struct.unpack(">I4s", data[pos : pos + 8])
-        body = data[pos + 8 : pos + 8 + size]
-        if kind == b"IHDR":
-            width, height, depth, color, _, _, interlace = struct.unpack(">IIBBBBB", body)
-            assert (depth, color, interlace) == (8, 6, 0), "need 8-bit RGBA, not interlaced"
-        elif kind == b"IDAT":
-            idat += body
-        pos += 12 + size
-    raw, stride, rows, prev = zlib.decompress(idat), width * 4, [], bytearray(width * 4)
-    for y in range(height):
-        f, line = raw[y * (stride + 1)], bytearray(raw[y * (stride + 1) + 1 : (y + 1) * (stride + 1)])
-        for i in range(stride):
-            a = line[i - 4] if i >= 4 else 0
-            b, c = prev[i], (prev[i - 4] if i >= 4 else 0)
-            if f == 1: line[i] = (line[i] + a) & 255
-            elif f == 2: line[i] = (line[i] + b) & 255
-            elif f == 3: line[i] = (line[i] + (a + b) // 2) & 255
-            elif f == 4:
-                p = a + b - c
-                pa, pb, pc = abs(p - a), abs(p - b), abs(p - c)
-                line[i] = (line[i] + (a if pa <= pb and pa <= pc else b if pb <= pc else c)) & 255
-        rows.append([tuple(line[x : x + 4]) for x in range(0, stride, 4)])
-        prev = line
-    return width, height, rows
-
-
 def grid(path: Path, scheme: str) -> str:
     """A table that draws the PNG: one row per cell row, equal colours merged into one td."""
-    width, height, px = decode_png(path.read_bytes())
+    img = Image.open(path).convert("RGBA")
+    width, height = img.size
+    px = [[img.getpixel((x, y)) for x in range(width)] for y in range(height)]
     paper, trs = PAPER[scheme], []
     for y in range(0, height, SCALE):
         cells = []
