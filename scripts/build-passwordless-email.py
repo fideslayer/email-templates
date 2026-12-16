@@ -55,7 +55,9 @@ def grid(path: Path, scheme: str) -> str:
 
 def build() -> str:
     def fill(match: re.Match) -> str:
-        src, classes = match.group(1), match.group(2)
+        attrs = match.group(1)  # the src and the classes, in either order
+        src = re.search(r"assets/\S+\.png", attrs).group(0)
+        classes = " ".join(word for word in attrs.split() if word != src)
         path = ROOT / src
         if not path.is_file():
             sys.exit(f"missing {path}; run `git submodule update --init`")
@@ -64,9 +66,9 @@ def build() -> str:
         table = table.replace("<table ", f'<table class="{classes}" ', 1)
         if "fl-dark-img" in classes:
             table = table.replace('style="', 'style="display:none;', 1)
-        return f"<!--logo {src} {classes}-->{table}<!--/logo-->"
+        return f"<!--logo {attrs}-->{table}<!--/logo-->"
 
-    return re.sub(r"<!--logo (assets/\S+\.png) ([^>]*?)-->.*?<!--/logo-->", fill, EMAIL.read_text(encoding="utf-8"), flags=re.S)
+    return re.sub(r"<!--logo ([^>]*?assets/\S+\.png[^>]*?)-->.*?<!--/logo-->", fill, EMAIL.read_text(encoding="utf-8"), flags=re.S)
 
 
 if __name__ == "__main__":
