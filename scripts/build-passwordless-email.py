@@ -61,7 +61,7 @@ def build() -> str:
         path = ROOT / src
         if not path.is_file():
             sys.exit(f"missing {path}; run `git submodule update --init`")
-        table = grid(path, "dark" if "reversed" in src else "light")
+        table = grid(path, "dark" if "fl-dark-img" in classes else "light")
         # The dark mark starts hidden; the dark-mode rules show it.
         table = table.replace("<table ", f'<table class="{classes}" ', 1)
         if "fl-dark-img" in classes:
