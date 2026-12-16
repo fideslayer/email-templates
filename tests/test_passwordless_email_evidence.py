@@ -143,6 +143,19 @@ class BuildPasswordlessEmailTests(unittest.TestCase):
         self.assertIn('width="3" height="2"', table)  # 5x3 px rounds up to 3x2 cells
         self.assertEqual(table.count("<tr>"), 2)
 
+    def test_ink_colour_is_weighted_by_alpha(self) -> None:
+        from PIL import Image
+
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "faint.png"
+            # One solid black pixel and one almost transparent white pixel in a 2x2 cell.
+            image = Image.new("RGBA", (2, 2), (0, 0, 0, 0))
+            image.putpixel((0, 0), (0, 0, 0, 255))
+            image.putpixel((1, 0), (255, 255, 255, 1))
+            image.save(path)
+            table = BUILD.grid(path, "light")
+        self.assertIn('bgcolor="#aaaaaa"', table)  # an unweighted mean would give #d4d4d4
+
 
 if __name__ == "__main__":
     unittest.main()

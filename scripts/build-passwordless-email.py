@@ -37,8 +37,8 @@ def grid(path: Path, scheme: str) -> str:
             if step == 0:
                 cells.append(None)
                 continue
-            solid = [p for p in block if p[3]]
-            ink = [sum(p[k] for p in solid) / len(solid) for k in range(3)]
+            alpha = sum(p[3] for p in block)  # step > 0 means alpha > 0
+            ink = [sum(p[k] * p[3] for p in block) / alpha for k in range(3)]
             mix = [round(paper[k] + (ink[k] - paper[k]) * step / (LEVELS - 1)) for k in range(3)]
             cells.append("#%02x%02x%02x" % tuple(mix))
         tds, x = [], 0
