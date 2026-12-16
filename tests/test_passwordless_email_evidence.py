@@ -24,6 +24,11 @@ assert CHECKER_SPEC is not None and CHECKER_SPEC.loader is not None
 CHECKER = importlib.util.module_from_spec(CHECKER_SPEC)
 CHECKER_SPEC.loader.exec_module(CHECKER)
 
+BUILD_SPEC = importlib.util.spec_from_file_location("build_passwordless_email", ROOT / "scripts/build-passwordless-email.py")
+assert BUILD_SPEC is not None and BUILD_SPEC.loader is not None
+BUILD = importlib.util.module_from_spec(BUILD_SPEC)
+BUILD_SPEC.loader.exec_module(BUILD)
+
 
 
 class PasswordlessEmailEvidenceTests(unittest.TestCase):
@@ -125,6 +130,18 @@ class CheckEmailAccessibilityTests(unittest.TestCase):
     def test_summary_does_not_exempt_a_layout_table(self) -> None:
         body = '<table summary="layout"><tr><td>x</td></tr></table>' + HEADING
         self.assertTrue(any("layout <table> is missing" in f for f in failures_for(body)))
+
+
+class BuildPasswordlessEmailTests(unittest.TestCase):
+    def test_grid_pads_an_image_whose_size_is_not_a_multiple_of_scale(self) -> None:
+        from PIL import Image
+
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "odd.png"
+            Image.new("RGBA", (5, 3), (0, 0, 0, 255)).save(path)
+            table = BUILD.grid(path, "light")
+        self.assertIn('width="3" height="2"', table)  # 5x3 px rounds up to 3x2 cells
+        self.assertEqual(table.count("<tr>"), 2)
 
 
 if __name__ == "__main__":

@@ -24,11 +24,13 @@ def grid(path: Path, scheme: str) -> str:
     """A table that draws the PNG: one row per cell row, equal colours merged into one td."""
     img = Image.open(path).convert("RGBA")
     width, height = img.size
-    px = [[img.getpixel((x, y)) for x in range(width)] for y in range(height)]
+    cols, rows = -(-width // SCALE), -(-height // SCALE)  # round up; the edge pads with transparent pixels
+    px = [[img.getpixel((x, y)) if x < width and y < height else (0, 0, 0, 0) for x in range(cols * SCALE)]
+          for y in range(rows * SCALE)]
     paper, trs = PAPER[scheme], []
-    for y in range(0, height, SCALE):
+    for y in range(0, rows * SCALE, SCALE):
         cells = []
-        for x in range(0, width, SCALE):
+        for x in range(0, cols * SCALE, SCALE):
             block = [px[y + j][x + i] for j in range(SCALE) for i in range(SCALE)]
             cover = sum(p[3] for p in block) / (255 * len(block))
             step = round(cover * (LEVELS - 1))
@@ -48,7 +50,6 @@ def grid(path: Path, scheme: str) -> str:
             tds.append(f'<td{span} bgcolor="{cells[x]}"></td>' if cells[x] else f"<td{span}></td>")
             x = end + 1
         trs.append("<tr>" + "".join(tds) + "</tr>")
-    cols, rows = width // SCALE, height // SCALE
     return (f'<table role="presentation" cellspacing="0" cellpadding="0" border="0" width="{cols}" height="{rows}" '
             f'style="width:{cols}px;height:{rows}px;font-size:0;line-height:0;">' + "".join(trs) + "</table>")
 
