@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="supported-color-schemes" content="light dark">
+    <title>{{ inviter }} invited you to {{ workspace }} on FidesLayer</title>
+    <!-- Swiss Color tokens. Light: paper #ffffff, ink #111111, muted #5c5c5c, rule #bdbdbd.
+         Dark: paper #111111, ink #f5f5f5, muted #a3a3a3, rule #4a4a4a. -->
+    <style>
+      :root { color-scheme: light dark; supported-color-schemes: light dark; }
+      @media (prefers-color-scheme: dark) {
+        .fl-paper { background-color: #111111 !important; }
+        .fl-ink { color: #f5f5f5 !important; }
+        .fl-muted { color: #a3a3a3 !important; }
+        .fl-frame { border-color: #4a4a4a !important; }
+        .fl-line { border-color: #f5f5f5 !important; }
+        .fl-fill { background-color: #f5f5f5 !important; }
+        .fl-on-fill { color: #111111 !important; }
+        .fl-light-img { display: none !important; }
+        .fl-dark-img { display: table !important; }
+      }
+      [data-ogsb] .fl-paper { background-color: #111111 !important; }
+      [data-ogsc] .fl-ink { color: #f5f5f5 !important; }
+      [data-ogsc] .fl-muted { color: #a3a3a3 !important; }
+      [data-ogsc] .fl-frame { border-color: #4a4a4a !important; }
+      [data-ogsc] .fl-line { border-color: #f5f5f5 !important; }
+      [data-ogsb] .fl-fill { background-color: #f5f5f5 !important; }
+      [data-ogsc] .fl-on-fill { color: #111111 !important; }
+      [data-ogsc] .fl-light-img { display: none !important; }
+      [data-ogsc] .fl-dark-img { display: table !important; }
+      @media (max-width: 620px) {
+        .fl-pad { padding-left: 24px !important; padding-right: 24px !important; }
+        .fl-title { font-size: 32px !important; line-height: 36px !important; }
+      }
+    </style>
+  </head>
+  <body class="fl-paper" style="margin:0;padding:0;background-color:#ffffff;">
+    <!-- FidesLayer workspace invite template (minijinja); sent by auth-service. Design: Figma "Emails" B1. Placeholders: inviter, workspace, role, sign_in_url, recipient, show_inviter. -->
+    <div style="display:none;max-height:0;max-width:0;overflow:hidden;opacity:0;mso-hide:all;font-size:1px;line-height:1px;color:#ffffff;">Join {{ workspace }} to see PR gate verdicts and runs. You will join with the role {{ role }}.&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;</div>
+    <table role="presentation" class="fl-paper" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#ffffff;">
+      <tr>
+        <td align="center" style="padding:24px 8px;">
+          <table role="presentation" class="fl-paper fl-frame" width="600" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:600px;background-color:#ffffff;border:1px solid #bdbdbd;border-collapse:separate;font-family:Inter,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+            <tr>
+              <td class="fl-pad" style="padding:32px 32px 0 32px;">
+                <table role="presentation" cellspacing="0" cellpadding="0" border="0">
+                  <tr>
+                    <td style="padding:0 8px 0 0;font-size:0;line-height:0;"><!--logo assets/icons/email/fideslayer-mark-small-48x48.png fl-light-img--><table class="fl-light-img" role="presentation" cellspacing="0" cellpadding="0" border="0" width="24" height="24" style="width:24px;height:24px;font-size:0;line-height:0;"><tr><td colspan="24"></td></tr><tr><td colspan="24"></td></tr><tr><td colspan="24"></td></tr><tr><td colspan="7"></td><td bgcolor="#616161"></td><td colspan="2" bgcolor="#111111"></td><td bgcolor="#b0b0b0"></td><td colspan="2"></td><td bgcolor="#b0b0b0"></td><td colspan="2" bgcolor="#111111"></td><td bgcolor="#606060"></td><td colspan="7"></td></tr><tr><td colspan="5"></td><td bgcolor="#b0b0b0"></td><td colspan="2" bgcolor="#111111"></td><td bgcolor="#b0b0b0"></td><td bgcolor="#616161"></td><td bgcolor="#111111"></td><td colspan="2" bgcolor="#606060"></td><td bgcolor="#111111"></td><td bgcolor="#616161"></td><td bgcolor="#b0b0b0"></td><td colspan="2" bgcolor="#111111"></td><td bgcolor="#b0b0b0"></td><td colspan="5"></td></tr><tr><td colspan="5"></td><td bgcolor="#606060"></td><td bgcolor="#111111"></td><td colspan="3"></td><td bgcolor="#b0b0b0"></td><td colspan="2" bgcolor="#111111"></td><td bgcolor="#b0b0b0"></td><td colspan="3"></td><td bgcolor="#111111"></td><td bgcolor="#606060"></td><td colspan="5"></td></tr><tr><td colspan="5"></td><td colspan="2" bgcolor="#606060"></td><td colspan="4"></td><td colspan="2" bgcolor="#111111"></td><td colspan="4"></td><td colspan="2" bgcolor="#606060"></td><td colspan="5"></td></tr><tr><td colspan="5"></td><td bgcolor="#606060"></td><td bgcolor="#111111"></td><td colspan="3"></td><td bgcolor="#b0b0b0"></td><td colspan="2" bgcolor="#111111"></td><td bgcolor="#b0b0b0"></td><td colspan="3"></td><td bgcolor="#111111"></td><td bgcolor="#606060"></td><td colspan="5"></td></tr><tr><td colspan="5"></td><td bgcolor="#b0b0b0"></td><td colspan="2" bgcolor="#111111"></td><td bgcolor="#afafaf"></td><td bgcolor="#606060"></td><td bgcolor="#111111"></td><td colspan="2" bgcolor="#606060"></td><td bgcolor="#111111"></td><td bgcolor="#606060"></td><td bgcolor="#afafaf"></td><td colspan="2" bgcolor="#111111"></td><td bgcolor="#606060"></td><td bgcolor="#b0b0b0"></td><td colspan="4"></td></tr><tr><td colspan="7"></td><td bgcolor="#606060"></td><td colspan="2" bgcolor="#111111"></td><td bgcolor="#b0b0b0"></td><td colspan="2"></td><td bgcolor="#b0b0b0"></td><td colspan="4" bgcolor="#111111"></td><td bgcolor="#606060"></td><td bgcolor="#111111"></td><td bgcolor="#606060"></td><td colspan="3"></td></tr><tr><td colspan="10"></td><td bgcolor="#606060"></td><td colspan="2" bgcolor="#111111"></td><td bgcolor="#606060"></td><td></td><td bgcolor="#111111"></td><td bgcolor="#606060"></td><td bgcolor="#afafaf"></td><td></td><td bgcolor="#b0b0b0"></td><td bgcolor="#111111"></td><td bgcolor="#606060"></td><td colspan="2"></td></tr><tr><td colspan="10"></td><td colspan="4" bgcolor="#111111"></td><td></td><td bgcolor="#111111"></td><td bgcolor="#b0b0b0"></td><td colspan="3"></td><td colspan="2" bgcolor="#606060"></td><td colspan="2"></td></tr><tr><td colspan="10"></td><td colspan="4" bgcolor="#111111"></td><td></td><td bgcolor="#111111"></td><td bgcolor="#b0b0b0"></td><td colspan="3"></td><td colspan="2" bgcolor="#606060"></td><td colspan="2"></td></tr><tr><td colspan="10"></td><td bgcolor="#606060"></td><td colspan="2" bgcolor="#111111"></td><td bgcolor="#606060"></td><td></td><td bgcolor="#111111"></td><td bgcolor="#606060"></td><td bgcolor="#afafaf"></td><td></td><td bgcolor="#b0b0b0"></td><td bgcolor="#111111"></td><td bgcolor="#606060"></td><td colspan="2"></td></tr><tr><td colspan="13"></td><td bgcolor="#b0b0b0"></td><td colspan="4" bgcolor="#111111"></td><td bgcolor="#606060"></td><td bgcolor="#111111"></td><td bgcolor="#606060"></td><td colspan="3"></td></tr><tr><td colspan="12"></td><td bgcolor="#606060"></td><td bgcolor="#111111"></td><td bgcolor="#606060"></td><td bgcolor="#afafaf"></td><td colspan="2" bgcolor="#111111"></td><td bgcolor="#616161"></td><td bgcolor="#afafaf"></td><td colspan="4"></td></tr><tr><td colspan="11"></td><td bgcolor="#b0b0b0"></td><td bgcolor="#111111"></td><td bgcolor="#b0b0b0"></td><td colspan="3"></td><td bgcolor="#111111"></td><td bgcolor="#606060"></td><td colspan="5"></td></tr><tr><td colspan="11"></td><td bgcolor="#b0b0b0"></td><td bgcolor="#111111"></td><td colspan="4"></td><td colspan="2" bgcolor="#606060"></td><td colspan="5"></td></tr><tr><td colspan="11"></td><td bgcolor="#b0b0b0"></td><td bgcolor="#111111"></td><td bgcolor="#b0b0b0"></td><td colspan="3"></td><td bgcolor="#111111"></td><td bgcolor="#606060"></td><td colspan="5"></td></tr><tr><td colspan="12"></td><td bgcolor="#606060"></td><td bgcolor="#111111"></td><td bgcolor="#616161"></td><td bgcolor="#b0b0b0"></td><td colspan="2" bgcolor="#111111"></td><td bgcolor="#b0b0b0"></td><td colspan="5"></td></tr><tr><td colspan="13"></td><td bgcolor="#b0b0b0"></td><td colspan="2" bgcolor="#111111"></td><td bgcolor="#606060"></td><td colspan="7"></td></tr><tr><td colspan="24"></td></tr><tr><td colspan="24"></td></tr><tr><td colspan="24"></td></tr></table><!--/logo--><!--[if !mso]><!--><!--logo assets/icons/email/fideslayer-mark-small-reversed-48x48.png fl-dark-img--><table class="fl-dark-img" role="presentation" cellspacing="0" cellpadding="0" border="0" width="24" height="24" style="display:none;width:24px;height:24px;font-size:0;line-height:0;"><tr><td colspan="24"></td></tr><tr><td colspan="24"></td></tr><tr><td colspan="24"></td></tr><tr><td colspan="7"></td><td bgcolor="#b0b0b0"></td><td colspan="2" bgcolor="#ffffff"></td><td bgcolor="#606060"></td><td colspan="2"></td><td bgcolor="#606060"></td><td colspan="2" bgcolor="#ffffff"></td><td bgcolor="#b0b0b0"></td><td colspan="7"></td></tr><tr><td colspan="5"></td><td bgcolor="#606060"></td><td colspan="2" bgcolor="#ffffff"></td><td bgcolor="#606060"></td><td bgcolor="#b0b0b0"></td><td bgcolor="#ffffff"></td><td colspan="2" bgcolor="#b0b0b0"></td><td bgcolor="#ffffff"></td><td bgcolor="#b0b0b0"></td><td bgcolor="#606060"></td><td colspan="2" bgcolor="#ffffff"></td><td bgcolor="#606060"></td><td colspan="5"></td></tr><tr><td colspan="5"></td><td bgcolor="#b0b0b0"></td><td bgcolor="#ffffff"></td><td colspan="3"></td><td bgcolor="#606060"></td><td colspan="2" bgcolor="#ffffff"></td><td bgcolor="#606060"></td><td colspan="3"></td><td bgcolor="#ffffff"></td><td bgcolor="#b0b0b0"></td><td colspan="5"></td></tr><tr><td colspan="5"></td><td colspan="2" bgcolor="#b0b0b0"></td><td colspan="4"></td><td colspan="2" bgcolor="#ffffff"></td><td colspan="4"></td><td colspan="2" bgcolor="#b0b0b0"></td><td colspan="5"></td></tr><tr><td colspan="5"></td><td bgcolor="#b0b0b0"></td><td bgcolor="#ffffff"></td><td colspan="3"></td><td bgcolor="#606060"></td><td colspan="2" bgcolor="#ffffff"></td><td bgcolor="#606060"></td><td colspan="3"></td><td bgcolor="#ffffff"></td><td bgcolor="#b0b0b0"></td><td colspan="5"></td></tr><tr><td colspan="5"></td><td bgcolor="#606060"></td><td colspan="2" bgcolor="#ffffff"></td><td bgcolor="#606060"></td><td bgcolor="#b0b0b0"></td><td bgcolor="#ffffff"></td><td colspan="2" bgcolor="#b0b0b0"></td><td bgcolor="#ffffff"></td><td bgcolor="#b0b0b0"></td><td bgcolor="#606060"></td><td colspan="2" bgcolor="#ffffff"></td><td bgcolor="#b0b0b0"></td><td bgcolor="#606060"></td><td colspan="4"></td></tr><tr><td colspan="7"></td><td bgcolor="#b0b0b0"></td><td colspan="2" bgcolor="#ffffff"></td><td bgcolor="#606060"></td><td colspan="2"></td><td bgcolor="#606060"></td><td colspan="4" bgcolor="#ffffff"></td><td bgcolor="#b0b0b0"></td><td bgcolor="#ffffff"></td><td bgcolor="#b0b0b0"></td><td colspan="3"></td></tr><tr><td colspan="10"></td><td bgcolor="#b0b0b0"></td><td colspan="2" bgcolor="#ffffff"></td><td bgcolor="#b0b0b0"></td><td></td><td bgcolor="#ffffff"></td><td bgcolor="#b0b0b0"></td><td bgcolor="#606060"></td><td></td><td bgcolor="#606060"></td><td bgcolor="#ffffff"></td><td bgcolor="#b0b0b0"></td><td colspan="2"></td></tr><tr><td colspan="10"></td><td colspan="4" bgcolor="#ffffff"></td><td></td><td bgcolor="#ffffff"></td><td bgcolor="#606060"></td><td colspan="3"></td><td colspan="2" bgcolor="#b0b0b0"></td><td colspan="2"></td></tr><tr><td colspan="10"></td><td colspan="4" bgcolor="#ffffff"></td><td></td><td bgcolor="#ffffff"></td><td bgcolor="#606060"></td><td colspan="3"></td><td colspan="2" bgcolor="#b0b0b0"></td><td colspan="2"></td></tr><tr><td colspan="10"></td><td bgcolor="#b0b0b0"></td><td colspan="2" bgcolor="#ffffff"></td><td bgcolor="#b0b0b0"></td><td></td><td bgcolor="#ffffff"></td><td bgcolor="#b0b0b0"></td><td bgcolor="#606060"></td><td></td><td bgcolor="#606060"></td><td bgcolor="#ffffff"></td><td bgcolor="#b0b0b0"></td><td colspan="2"></td></tr><tr><td colspan="13"></td><td bgcolor="#606060"></td><td colspan="4" bgcolor="#ffffff"></td><td bgcolor="#b0b0b0"></td><td bgcolor="#ffffff"></td><td bgcolor="#b0b0b0"></td><td colspan="3"></td></tr><tr><td colspan="12"></td><td bgcolor="#b0b0b0"></td><td bgcolor="#ffffff"></td><td bgcolor="#b0b0b0"></td><td bgcolor="#606060"></td><td colspan="2" bgcolor="#ffffff"></td><td bgcolor="#b0b0b0"></td><td bgcolor="#606060"></td><td colspan="4"></td></tr><tr><td colspan="11"></td><td bgcolor="#606060"></td><td bgcolor="#ffffff"></td><td bgcolor="#606060"></td><td colspan="3"></td><td bgcolor="#ffffff"></td><td bgcolor="#b0b0b0"></td><td colspan="5"></td></tr><tr><td colspan="11"></td><td bgcolor="#606060"></td><td bgcolor="#ffffff"></td><td colspan="4"></td><td colspan="2" bgcolor="#b0b0b0"></td><td colspan="5"></td></tr><tr><td colspan="11"></td><td bgcolor="#606060"></td><td bgcolor="#ffffff"></td><td bgcolor="#606060"></td><td colspan="3"></td><td bgcolor="#ffffff"></td><td bgcolor="#b0b0b0"></td><td colspan="5"></td></tr><tr><td colspan="12"></td><td bgcolor="#b0b0b0"></td><td bgcolor="#ffffff"></td><td bgcolor="#b0b0b0"></td><td bgcolor="#606060"></td><td colspan="2" bgcolor="#ffffff"></td><td bgcolor="#606060"></td><td colspan="5"></td></tr><tr><td colspan="13"></td><td bgcolor="#606060"></td><td colspan="2" bgcolor="#ffffff"></td><td bgcolor="#b0b0b0"></td><td colspan="7"></td></tr><tr><td colspan="24"></td></tr><tr><td colspan="24"></td></tr><tr><td colspan="24"></td></tr></table><!--/logo--><!--<![endif]--></td>
+                    <td class="fl-ink" style="color:#111111;font-size:13px;font-weight:500;line-height:17px;letter-spacing:0.78px;text-transform:uppercase;">FidesLayer</td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            <tr>
+              <td class="fl-pad" style="padding:24px 32px 0 32px;">
+                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                  <tr><td class="fl-fill" height="4" bgcolor="#111111" style="height:4px;background-color:#111111;font-size:0;line-height:0;">&nbsp;</td></tr>
+                </table>
+              </td>
+            </tr>
+            <tr>
+              <td class="fl-pad" style="padding:32px 32px 0 32px;">
+                <h1 class="fl-ink fl-title" style="margin:0;color:#111111;font-family:Inter,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:40px;font-weight:700;line-height:44px;letter-spacing:-0.8px;">{{ inviter }} invited you to {{ workspace }}</h1>
+              </td>
+            </tr>
+            <tr>
+              <td class="fl-pad fl-ink" style="padding:24px 32px 0 32px;color:#111111;font-size:18px;line-height:25px;">Join {{ workspace }} to see PR gate verdicts and runs. You will join with the role {{ role }}.</td>
+            </tr>
+            <tr>
+              <td class="fl-pad" style="padding:24px 32px 0 32px;">
+                <table role="presentation" cellspacing="0" cellpadding="0" border="0">
+                  <tr>
+                    <td class="fl-fill" bgcolor="#111111" style="background-color:#111111;">
+                      <a class="fl-on-fill" href="{{ sign_in_url }}" style="display:inline-block;padding:12px 24px;color:#ffffff;font-family:Inter,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:13px;font-weight:500;line-height:24px;letter-spacing:0.78px;text-transform:uppercase;text-decoration:none;">Sign in<span aria-hidden="true" style="padding-left:12px;">&rarr;</span></a>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            <tr>
+              <td class="fl-pad fl-ink" style="padding:24px 32px 0 32px;color:#111111;font-size:14px;line-height:20px;">Button not working? Paste this link into your browser: {{ sign_in_url }}</td>
+            </tr>
+            <tr>
+              <td class="fl-pad" style="padding:24px 32px 32px 32px;">
+                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                  <tr>
+                    <td class="fl-line fl-muted" width="160" style="width:160px;padding:12px 16px 12px 0;border-top:1px solid #111111;color:#5c5c5c;font-size:13px;font-weight:500;line-height:25px;letter-spacing:0.78px;text-transform:uppercase;vertical-align:baseline;">Sign in with</td>
+                    <td class="fl-line fl-ink" style="padding:12px 0;border-top:1px solid #111111;color:#111111;font-size:18px;line-height:25px;vertical-align:baseline;">{{ recipient }}</td>
+                  </tr>
+{% if show_inviter %}
+                  <tr>
+                    <td class="fl-line fl-muted" width="160" style="width:160px;padding:12px 16px 12px 0;border-top:1px solid #111111;color:#5c5c5c;font-size:13px;font-weight:500;line-height:25px;letter-spacing:0.78px;text-transform:uppercase;vertical-align:baseline;">Invited by</td>
+                    <td class="fl-line fl-ink" style="padding:12px 0;border-top:1px solid #111111;color:#111111;font-size:18px;line-height:25px;vertical-align:baseline;">{{ inviter }}</td>
+                  </tr>
+{% endif %}                </table>
+              </td>
+            </tr>
+            <tr>
+              <td class="fl-pad" style="padding:0 32px 32px 32px;">
+                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                  <tr>
+                    <td class="fl-line fl-muted" style="padding-top:16px;border-top:1px solid #111111;color:#5c5c5c;font-size:14px;line-height:20px;">You got this email because {{ inviter }} invited this address to {{ workspace }} on FidesLayer. Sign in with this exact email address. Not expecting it? Ignore it.</td>
+                  </tr>
+                  <tr>
+                    <td class="fl-muted" style="padding-top:16px;color:#5c5c5c;font-size:14px;line-height:20px;">FidesLayer &middot; <a class="fl-muted" href="https://fideslayer.com" style="color:#5c5c5c;text-decoration:none;">fideslayer.com</a></td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

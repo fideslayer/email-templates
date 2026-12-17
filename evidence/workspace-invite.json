@@ -1,0 +1,10 @@
+{
+  "template": "workspace-invite.html",
+  "template_sha256": "2e83e4c9a4a6416a3efe4a3f816936d1e2f8bce03ee671eca2fa65e4b89fcc6c",
+  "screenshots": {
+    "workspace-invite-light-desktop.png": "2b0f87890e1ef6e5b9879e5fe347e41e7030e74960cce72575e4838110c74893",
+    "workspace-invite-light-phone.png": "516afa9e667e663aed7148d774903fe2f74941852b8746be52e018c1729387e1",
+    "workspace-invite-dark-desktop.png": "5aba35d8cff48b418b918c0991e0b65f0f19151da4eba3a5202345677620ac22",
+    "workspace-invite-dark-phone.png": "7d7b602e1f6b5aa4143bdf1b9f42c80f22e9ad92553e3ae1d3f89fd2965d2533"
+  }
+}

@@ -26,7 +26,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-TEMPLATE = ROOT / "passwordless-email.html"
+TEMPLATES = [ROOT / "passwordless-email.html", ROOT / "workspace-invite.html"]
 
 # Bold text below this size is body copy or a label, not a heading candidate.
 # Above it, the single most prominent run of text is treated as the document's
@@ -166,19 +166,20 @@ def check_markup(markup: str) -> tuple[list[str], TemplateParser]:
 
 
 def main() -> int:
-    failures, parser = check_markup(TEMPLATE.read_text(encoding="utf-8"))
-
-    if failures:
-        print(f"{TEMPLATE.relative_to(ROOT)} has accessibility failures:")
-        for failure in failures:
-            print(f"  - {failure}")
-        return 1
-
-    print(
-        f"{TEMPLATE.relative_to(ROOT)} passed WCAG A/AA markup checks "
-        f"(lang={parser.language}, headings={parser.heading_count})."
-    )
-    return 0
+    status = 0
+    for template in TEMPLATES:
+        failures, parser = check_markup(template.read_text(encoding="utf-8"))
+        if failures:
+            print(f"{template.relative_to(ROOT)} has accessibility failures:")
+            for failure in failures:
+                print(f"  - {failure}")
+            status = 1
+            continue
+        print(
+            f"{template.relative_to(ROOT)} passed WCAG A/AA markup checks "
+            f"(lang={parser.language}, headings={parser.heading_count})."
+        )
+    return status
 
 
 if __name__ == "__main__":
