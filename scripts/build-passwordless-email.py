@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fill the logo marks in passwordless-email.html, the single source of the email.
+"""Fill the logo marks in passwordless-email.html and workspace-invite.html, the single sources of the emails.
 
 Each `<!--logo assets/...png CLASS--><!--/logo-->` pair gets a table of 1 px
 coloured cells drawn from that PNG in the assets submodule. The email holds no
@@ -14,7 +14,7 @@ from pathlib import Path
 from PIL import Image  # pip install pillow
 
 ROOT = Path(__file__).resolve().parent.parent
-EMAIL = ROOT / "passwordless-email.html"
+EMAILS = [ROOT / "passwordless-email.html", ROOT / "workspace-invite.html"]
 PAPER = {"light": (255, 255, 255), "dark": (17, 17, 17)}  # the email's paper colours
 SCALE = 2  # source pixels per cell; 48 px icons become 24 px marks
 LEVELS = 4  # coverage steps; fewer steps keep the email small (Gmail clips at 102 KB)
@@ -54,7 +54,7 @@ def grid(path: Path, scheme: str) -> str:
             f'style="width:{cols}px;height:{rows}px;font-size:0;line-height:0;">' + "".join(trs) + "</table>")
 
 
-def build() -> str:
+def build(email: Path) -> str:
     def fill(match: re.Match) -> str:
         attrs = match.group(1)  # the src and the classes, in either order
         src = re.search(r"assets/\S+\.png", attrs).group(0)
@@ -69,11 +69,14 @@ def build() -> str:
             table = table.replace('style="', 'style="display:none;', 1)
         return f"<!--logo {attrs}-->{table}<!--/logo-->"
 
-    return re.sub(r"<!--logo ([^>]*?assets/\S+\.png[^>]*?)-->.*?<!--/logo-->", fill, EMAIL.read_text(encoding="utf-8"), flags=re.S)
+    return re.sub(r"<!--logo ([^>]*?assets/\S+\.png[^>]*?)-->.*?<!--/logo-->", fill, email.read_text(encoding="utf-8"), flags=re.S)
 
 
 if __name__ == "__main__":
-    built = build()
-    if "--check" in sys.argv:
-        sys.exit(0 if EMAIL.read_text(encoding="utf-8") == built else "passwordless-email.html logo cells are stale; run scripts/build-passwordless-email.py")
-    EMAIL.write_text(built, encoding="utf-8")
+    for email in EMAILS:
+        built = build(email)
+        if "--check" in sys.argv:
+            if email.read_text(encoding="utf-8") != built:
+                sys.exit(f"{email.name} logo cells are stale; run scripts/build-passwordless-email.py")
+        else:
+            email.write_text(built, encoding="utf-8")

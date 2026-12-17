@@ -30,6 +30,21 @@ BUILD = importlib.util.module_from_spec(BUILD_SPEC)
 BUILD_SPEC.loader.exec_module(BUILD)
 
 
+INVITE_SPEC = importlib.util.spec_from_file_location("workspace_invite_evidence", ROOT / "scripts/render-workspace-invite-template.py")
+assert INVITE_SPEC is not None and INVITE_SPEC.loader is not None
+INVITE = importlib.util.module_from_spec(INVITE_SPEC)
+INVITE_SPEC.loader.exec_module(INVITE)
+
+
+class WorkspaceInviteTests(unittest.TestCase):
+    def test_committed_evidence_matches_the_template(self) -> None:
+        INVITE.verify(INVITE.EVIDENCE_DIR, INVITE.METADATA)
+
+    def test_every_placeholder_is_filled_by_the_sample(self) -> None:
+        for scheme in ("light", "dark"):
+            self.assertNotIn("{{", INVITE.source_for(scheme))
+            self.assertNotIn("{%", INVITE.source_for(scheme))
+
 
 class PasswordlessEmailEvidenceTests(unittest.TestCase):
     def test_committed_evidence_matches_the_template_and_screenshots(self) -> None:

@@ -5,15 +5,17 @@ The emails FidesLayer sends to people, as versioned HTML.
 | Template | Sent when | Sender |
 | --- | --- | --- |
 | [`passwordless-email.html`](passwordless-email.html) | A person signs in with an email code or magic link | Auth0 Passwordless Email connection |
+| [`workspace-invite.html`](workspace-invite.html), [`.txt`](workspace-invite.txt), [`.subject.txt`](workspace-invite.subject.txt) | A member invites an email address to a workspace | auth-service |
 
-Screenshots: one-time code and magic link, light and dark, desktop and phone, in
-[`evidence/`](evidence/README.md).
+Screenshots: one-time code and magic link ([`evidence/`](evidence/README.md)) and the workspace invite ([`evidence/workspace-invite.md`](evidence/workspace-invite.md)), light and dark, desktop and phone.
 
 ## Template rules
 
 - `passwordless-email.html` is the one source of the email: edit it by hand, except the logo cells between `<!--logo ...-->` and `<!--/logo-->`, which the build step writes. It is Auth0 Liquid. Keep `{{ code }}` (the one-time code) and
   `{{ link }}` in the `send == "link"` branch (the magic link).
 - Every template passes WCAG 2.1 A/AA markup checks: `python3 scripts/check-email-accessibility.py`.
+
+- `workspace-invite.html` is a [minijinja](https://docs.rs/minijinja) template that auth-service renders (HTML-escaped). Placeholders: `inviter`, `workspace`, `role`, `sign_in_url`, `recipient`, and `show_inviter` (true when the inviter is known). `.txt` is the plain-text part (not escaped) and `.subject.txt` the subject. Refresh its screenshots with `python3 scripts/render-workspace-invite-template.py`.
 
 ## Change a template
 
@@ -33,4 +35,4 @@ Screenshots: one-time code and magic link, light and dark, desktop and phone, in
 [`fideslayer/infrastructure`](https://github.com/fideslayer/infrastructure) pins this
 repository as a git submodule at `infra/modules/auth0/email-templates` and loads each
 template with OpenTofu `file()`. A template change reaches Auth0 only after the
-submodule pin moves in that repository.
+submodule pin moves in that repository. [`fideslayer/auth-service`](https://github.com/fideslayer/auth-service) pins it too and embeds the workspace invite at build time.
