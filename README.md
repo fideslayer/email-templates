@@ -15,7 +15,7 @@ Screenshots: one-time code and magic link ([`evidence/`](evidence/README.md)) an
   `{{ link }}` in the `send == "link"` branch (the magic link).
 - Every template passes WCAG 2.1 A/AA markup checks: `python3 scripts/check-email-accessibility.py`.
 
-- `workspace-invite.html` is a [minijinja](https://docs.rs/minijinja) template that auth-service renders (HTML-escaped). Placeholders: `inviter`, `workspace`, `role`, `sign_in_url`, `recipient`, and `show_inviter` (true when the inviter is known). `.txt` is the plain-text part (not escaped) and `.subject.txt` the subject. Refresh its screenshots with `python3 scripts/render-workspace-invite-template.py`.
+- `workspace-invite.html` is a [minijinja](https://docs.rs/minijinja) template that auth-service renders (HTML-escaped). Placeholders: `inviter`, `workspace`, `role`, `sign_in_url`, `recipient`, and `show_inviter` (true when the inviter is known). `.txt` is the plain-text part (not escaped) and `.subject.txt` the subject. Every address is wrapped in `<a href="mailto:..." style="color:inherit;text-decoration:none">` so Gmail, Apple Mail and Outlook keep the design colours instead of adding their own blue underlined auto-link (copy and paste stay clean, unlike a zero-width character). Refresh its screenshots with `python3 scripts/render-workspace-invite-template.py`.
 
 ## Change a template
 
