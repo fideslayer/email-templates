@@ -40,7 +40,7 @@ def cells() -> list[tuple[str, str]]:
 
 def source_for(scheme: str) -> str:
     source = TEMPLATE.read_text(encoding="utf-8")
-    source = re.sub(r"{% if show_inviter %}(.*?){% endif %}", r"\1", source, flags=re.S)
+    source = re.sub(r"{% if show_inviter %}(.*?)(?:{% else %}.*?)?{% endif %}", r"\1", source, flags=re.S)
     media = "@media all" if scheme == "dark" else "@media not all"
     source = source.replace("@media (prefers-color-scheme: dark)", media)
     for key, value in SAMPLE.items():
