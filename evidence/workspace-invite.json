@@ -1,10 +1,10 @@
 {
   "template": "workspace-invite.html",
-  "template_sha256": "47316ef7da95327828b011fcdc2f9ed137b56ba87d71fb5b0375a0d9b262d4c4",
+  "template_sha256": "90bdbed9170c2d9b7ff51bcad249e208975fac80eab2684859622c0cde698c08",
   "screenshots": {
-    "workspace-invite-light-desktop.png": "85ae87efe33b9ae0afea77169efd5492562833b89de32643443f5b198d4a6a1e",
-    "workspace-invite-light-phone.png": "516afa9e667e663aed7148d774903fe2f74941852b8746be52e018c1729387e1",
-    "workspace-invite-dark-desktop.png": "cef3a5fe09aa90d6c8be93ce70c563cbee5e7f7384ddf615c871797114ad6ec1",
-    "workspace-invite-dark-phone.png": "7d7b602e1f6b5aa4143bdf1b9f42c80f22e9ad92553e3ae1d3f89fd2965d2533"
+    "workspace-invite-light-desktop.png": "397afbeb4a9cb938ad5fe0bae61bb927f9bb0f5ed3242b1c41c23ec320b1993f",
+    "workspace-invite-light-phone.png": "9bb6063a055869cc4a5afa2323a8928793ba6ec04d6cd1c1944f23a24bfefe87",
+    "workspace-invite-dark-desktop.png": "3c9bf31886942035400231caff8b6cf09f57908ad452705526499d3639843619",
+    "workspace-invite-dark-phone.png": "92747dfd5708fc9742a37c6a6db5d407247ea1156fcf3e17d12314dc2b9dacbb"
   }
 }

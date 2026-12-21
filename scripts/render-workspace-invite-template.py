@@ -27,6 +27,7 @@ SAMPLE = {
     "role": "member",
     "sign_in_url": "https://app.fideslayer.com",
     "recipient": "person@example.com",
+    "expires_at": "January 4, 2027",
 }
 
 
