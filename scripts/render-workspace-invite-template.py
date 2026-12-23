@@ -18,7 +18,7 @@ base = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(base)
 
 TEMPLATE = ROOT / "workspace-invite.html"
-EVIDENCE_DIR = ROOT / "evidence"
+EVIDENCE_DIR = ROOT / "evidence" / "workspace-invite"
 METADATA = EVIDENCE_DIR / "workspace-invite.json"
 MATRIX = EVIDENCE_DIR / "workspace-invite.md"
 SAMPLE = {
@@ -27,7 +27,6 @@ SAMPLE = {
     "role": "member",
     "sign_in_url": "https://app.fideslayer.com",
     "recipient": "person@example.com",
-    "expires_at": "January 4, 2027",
 }
 
 

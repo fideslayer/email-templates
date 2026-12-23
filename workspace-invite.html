@@ -37,7 +37,7 @@
     </style>
   </head>
   <body class="fl-paper" style="margin:0;padding:0;background-color:#ffffff;">
-    <!-- FidesLayer workspace invite template (minijinja); sent by auth-service. Design: Figma "Emails" B1. Placeholders: inviter, workspace, role, sign_in_url, recipient, show_inviter, expires_at. -->
+    <!-- FidesLayer workspace invite template (minijinja); sent by auth-service. Design: Figma "Emails" B1. Placeholders: inviter, workspace, role, sign_in_url, recipient, show_inviter. -->
     <div style="display:none;max-height:0;max-width:0;overflow:hidden;opacity:0;mso-hide:all;font-size:1px;line-height:1px;color:#ffffff;">Join {{ workspace }} to see PR gate verdicts and runs. You will join with the role {{ role }}.&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;</div>
     <table role="presentation" class="fl-paper" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#ffffff;">
       <tr>
@@ -83,10 +83,7 @@
               <td class="fl-pad fl-ink" style="padding:24px 32px 0 32px;color:#111111;font-size:14px;line-height:20px;">Button not working? Paste this link into your browser: {{ sign_in_url }}</td>
             </tr>
             <tr>
-              <td class="fl-pad fl-ink" style="padding:8px 32px 0 32px;color:#111111;font-size:14px;line-height:20px;">This link works once and expires on {{ expires_at }}.</td>
-            </tr>
-            <tr>
-              <td class="fl-pad fl-ink" style="padding:8px 32px 0 32px;color:#111111;font-size:14px;line-height:20px;">No FidesLayer account yet? Accepting this invite creates one with the same email address.</td>
+              <td class="fl-pad fl-ink" style="padding:24px 32px 0 32px;color:#111111;font-size:14px;line-height:20px;">No FidesLayer account yet? Accepting this invite creates one with the same email address.</td>
             </tr>
             <tr>
               <td class="fl-pad" style="padding:24px 32px 32px 32px;">

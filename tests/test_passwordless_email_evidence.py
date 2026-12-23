@@ -45,6 +45,18 @@ class WorkspaceInviteTests(unittest.TestCase):
             self.assertNotIn("{{", INVITE.source_for(scheme))
             self.assertNotIn("{%", INVITE.source_for(scheme))
 
+    def test_html_and_text_parts_only_use_placeholders_the_sample_fills(self) -> None:
+        # auth-service renders only these keys; a missing one renders as an empty string.
+        for name in ("workspace-invite.html", "workspace-invite.txt"):
+            source = (ROOT / name).read_text(encoding="utf-8")
+            used = set(re.findall(r"{{\s*(\w+)\s*}}", source))
+            self.assertLessEqual(used, set(INVITE.SAMPLE), name)
+
+    def test_html_and_text_parts_carry_the_same_account_sentence(self) -> None:
+        sentence = "No FidesLayer account yet? Accepting this invite creates one with the same email address."
+        for name in ("workspace-invite.html", "workspace-invite.txt"):
+            self.assertIn(sentence, (ROOT / name).read_text(encoding="utf-8"), name)
+
 
 class PasswordlessEmailEvidenceTests(unittest.TestCase):
     def test_committed_evidence_matches_the_template_and_screenshots(self) -> None:

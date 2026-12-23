@@ -2,5 +2,4 @@
 
 Sign in at {{ sign_in_url }} with this exact email address: {{ recipient }}
 
-This link works once and expires on {{ expires_at }}.
 No FidesLayer account yet? Accepting this invite creates one with the same email address.
