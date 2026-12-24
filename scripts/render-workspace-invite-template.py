@@ -62,7 +62,7 @@ def render(directory: Path) -> None:
             page = Path(temporary) / f"{scheme}.html"
             page.write_text(source_for(scheme), encoding="utf-8")
             width, height = base.DEVICES[device]
-            height += 100  # the invite is taller than the sign-in email
+            height += 180  # the invite is taller than the sign-in email
             frame = Path(temporary) / f"{scheme}-{device}-frame.html"
             frame.write_text(
                 f'<!doctype html><body style="margin:0"><iframe src="{page.name}" width="{width}" height="{height}" style="border:0;display:block"></iframe>',

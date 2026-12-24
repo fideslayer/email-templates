@@ -53,7 +53,7 @@ class WorkspaceInviteTests(unittest.TestCase):
             self.assertLessEqual(used, set(INVITE.SAMPLE), name)
 
     def test_html_and_text_parts_carry_the_same_account_sentence(self) -> None:
-        sentence = "No FidesLayer account yet? Accepting this invite creates one with the same email address."
+        sentence = "No FidesLayer account yet? Signing in with this email address creates one."
         for name in ("workspace-invite.html", "workspace-invite.txt"):
             self.assertIn(sentence, (ROOT / name).read_text(encoding="utf-8"), name)
 

@@ -2,4 +2,4 @@
 
 Sign in at {{ sign_in_url }} with this exact email address: {{ recipient }}
 
-No FidesLayer account yet? Accepting this invite creates one with the same email address.
+No FidesLayer account yet? Signing in with this email address creates one.
