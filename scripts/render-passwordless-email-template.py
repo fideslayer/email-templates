@@ -9,8 +9,12 @@ import json
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from errors import ChromiumMissingError, EvidenceMissingError, EvidenceStaleError
 
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATE = ROOT / "passwordless-email.html"
@@ -44,7 +48,7 @@ def chromium() -> str:
         found = shutil.which(candidate) if "/" not in candidate else candidate
         if found and Path(found).is_file():
             return found
-    raise RuntimeError("Chromium is required; set CHROMIUM_BIN or install Chromium/Google Chrome.")
+    raise ChromiumMissingError()
 
 
 def screenshot_path(directory: Path, mode: str, scheme: str, device: str) -> Path:
@@ -137,10 +141,10 @@ def verify(directory: Path, metadata: Path) -> None:
     expected = {screenshot_path(directory, *cell).name for cell in cells()}
     missing = [n for n in sorted(expected) if not (directory / n).is_file()]
     if missing or not metadata.is_file():
-        raise RuntimeError("Missing screenshot evidence; run scripts/render-passwordless-email-template.py.")
+        raise EvidenceMissingError("scripts/render-passwordless-email-template.py")
     recorded = json.loads(metadata.read_text(encoding="utf-8"))
     if recorded != manifest(directory) or set(recorded["screenshots"]) != expected:
-        raise RuntimeError("Stale screenshot evidence; run scripts/render-passwordless-email-template.py and commit the evidence files.")
+        raise EvidenceStaleError("scripts/render-passwordless-email-template.py")
 
 
 def main() -> None:

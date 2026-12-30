@@ -13,6 +13,9 @@ from pathlib import Path
 
 from PIL import Image  # pip install pillow
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from errors import AssetMissingError, EmailTemplateError, LogoCellsStaleError
+
 ROOT = Path(__file__).resolve().parent.parent
 EMAILS = [ROOT / "passwordless-email.html", ROOT / "workspace-invite.html"]
 PAPER = {"light": (255, 255, 255), "dark": (17, 17, 17)}  # the email's paper colours
@@ -61,7 +64,7 @@ def build(email: Path) -> str:
         classes = " ".join(word for word in attrs.split() if word != src)
         path = ROOT / src
         if not path.is_file():
-            sys.exit(f"missing {path}; run `git submodule update --init`")
+            raise AssetMissingError(path)
         table = grid(path, "dark" if "fl-dark-img" in classes else "light")
         # The dark mark starts hidden; the dark-mode rules show it.
         table = table.replace("<table ", f'<table class="{classes}" ', 1)
@@ -73,10 +76,13 @@ def build(email: Path) -> str:
 
 
 if __name__ == "__main__":
-    for email in EMAILS:
-        built = build(email)
-        if "--check" in sys.argv:
-            if email.read_text(encoding="utf-8") != built:
-                sys.exit(f"{email.name} logo cells are stale; run scripts/build-passwordless-email.py")
-        else:
-            email.write_text(built, encoding="utf-8")
+    try:
+        for email in EMAILS:
+            built = build(email)
+            if "--check" in sys.argv:
+                if email.read_text(encoding="utf-8") != built:
+                    raise LogoCellsStaleError(email.name)
+            else:
+                email.write_text(built, encoding="utf-8")
+    except EmailTemplateError as error:
+        sys.exit(str(error))
