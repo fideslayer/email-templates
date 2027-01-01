@@ -6,12 +6,18 @@ from __future__ import annotations
 import importlib.util
 import json
 import re
+import shutil
+import subprocess
+import sys
 import tempfile
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from errors import AssetMissingError, EvidenceMissingError, EvidenceStaleError
+
 SCRIPT_PATH = ROOT / "scripts/render-passwordless-email-template.py"
 SPEC = importlib.util.spec_from_file_location("passwordless_email_evidence", SCRIPT_PATH)
 assert SPEC is not None and SPEC.loader is not None
@@ -45,6 +51,11 @@ class WorkspaceInviteTests(unittest.TestCase):
             self.assertNotIn("{{", INVITE.source_for(scheme))
             self.assertNotIn("{%", INVITE.source_for(scheme))
 
+    def test_missing_invite_evidence_names_the_invite_script(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            with self.assertRaisesRegex(EvidenceMissingError, "scripts/render-workspace-invite-template.py"):
+                INVITE.verify(Path(temporary), INVITE.METADATA)
+
 
 class PasswordlessEmailEvidenceTests(unittest.TestCase):
     def test_committed_evidence_matches_the_template_and_screenshots(self) -> None:
@@ -61,12 +72,12 @@ class PasswordlessEmailEvidenceTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             metadata_path = Path(temporary) / "passwordless-email.json"
             metadata_path.write_text(json.dumps(metadata), encoding="utf-8")
-            with self.assertRaisesRegex(RuntimeError, "Stale screenshot evidence"):
+            with self.assertRaisesRegex(EvidenceStaleError, "Stale screenshot evidence"):
                 EVIDENCE.verify(EVIDENCE.EVIDENCE_DIR, metadata_path)
 
     def test_verify_rejects_missing_evidence(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
-            with self.assertRaisesRegex(RuntimeError, "Missing screenshot evidence"):
+            with self.assertRaisesRegex(EvidenceMissingError, "Missing screenshot evidence"):
                 EVIDENCE.verify(Path(temporary), EVIDENCE.DEFAULT_METADATA)
 
 
@@ -170,6 +181,28 @@ class BuildPasswordlessEmailTests(unittest.TestCase):
             image.save(path)
             table = BUILD.grid(path, "light")
         self.assertIn('bgcolor="#aaaaaa"', table)  # an unweighted mean would give #d4d4d4
+
+    def test_build_raises_asset_missing_for_an_absent_asset(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            email = Path(temporary) / "email.html"
+            email.write_text("<!--logo assets/absent.png light--><!--/logo-->", encoding="utf-8")
+            with self.assertRaisesRegex(AssetMissingError, "run `git submodule update --init`"):
+                BUILD.build(email)
+
+    def test_build_command_exits_with_the_asset_message_without_the_submodule(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)  # a copy of the repository without assets/
+            shutil.copytree(ROOT / "scripts", root / "scripts", ignore=shutil.ignore_patterns("__pycache__"))
+            for name in ("passwordless-email.html", "workspace-invite.html"):
+                shutil.copy(ROOT / name, root / name)
+            result = subprocess.run(
+                [sys.executable, str(root / "scripts/build-passwordless-email.py"), "--check"],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+        self.assertEqual(result.returncode, 1)
+        self.assertRegex(result.stderr, r"^missing .+/assets/\S+\.png; run `git submodule update --init`\n$")
 
 
 if __name__ == "__main__":

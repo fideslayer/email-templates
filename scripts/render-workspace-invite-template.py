@@ -8,8 +8,12 @@ import importlib.util
 import json
 import re
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from errors import EvidenceMissingError, EvidenceStaleError
 
 ROOT = Path(__file__).resolve().parents[1]
 # Reuse the browser lookup, device sizes and hashing of the passwordless renderer.
@@ -82,9 +86,9 @@ def render(directory: Path) -> None:
 
 def verify(directory: Path, metadata: Path) -> None:
     if not metadata.is_file() or any(not shot(directory, *c).is_file() for c in cells()):
-        raise RuntimeError("Missing screenshot evidence; run scripts/render-workspace-invite-template.py.")
+        raise EvidenceMissingError("scripts/render-workspace-invite-template.py")
     if json.loads(metadata.read_text(encoding="utf-8")) != manifest(directory):
-        raise RuntimeError("Stale screenshot evidence; run scripts/render-workspace-invite-template.py and commit the evidence files.")
+        raise EvidenceStaleError("scripts/render-workspace-invite-template.py")
 
 
 if __name__ == "__main__":
