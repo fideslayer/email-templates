@@ -7,7 +7,7 @@ The emails FidesLayer sends to people, as versioned HTML.
 | [`passwordless-email.html`](passwordless-email.html) | A person signs in with an email code or magic link | Auth0 Passwordless Email connection |
 | [`workspace-invite.html`](workspace-invite.html), [`.txt`](workspace-invite.txt), [`.subject.txt`](workspace-invite.subject.txt) | A member invites an email address to a workspace | auth-service |
 
-Screenshots: one-time code and magic link ([`evidence/`](evidence/README.md)) and the workspace invite ([`evidence/workspace-invite.md`](evidence/workspace-invite.md)), light and dark, desktop and phone.
+Screenshots: one-time code and magic link ([`evidence/`](evidence/README.md)) and the workspace invite ([`evidence/workspace-invite/`](evidence/workspace-invite/workspace-invite.md), with the Gmail web render in [`gmail-web.md`](evidence/workspace-invite/gmail/gmail-web.md)), light and dark, desktop and phone.
 
 ## Template rules
 
